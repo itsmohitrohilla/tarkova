@@ -1,0 +1,33 @@
+/* #gtm: a black band holding four big slabs. They are sticky, so each slides up over the one before (CSS only, no script).
+   Night, blue, white, then the sky for the goal: the tone lifts as the launch goes on. */
+.gt-nb { white-space: nowrap; }
+.gt-stack { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.gt-slab { --fg: #fff; --sub: #c4c4c4; --well: #242424; position: sticky; top: calc(16px + var(--i) * 14px); display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr) minmax(0, 0.9fr); gap: clamp(24px, 3vw, 56px); align-items: start; min-height: min(400px, 60vh); padding: clamp(24px, 3vw, 52px); border-radius: 36px; background: #171717; color: var(--fg); }
+.gt-s1 { background: var(--blue-ink); --sub: #e3efff; --well: #004a9f; }
+.gt-s2 { background: #fff; --fg: #000; --sub: #555; --well: #f0f0f0; }
+.gt-what h3 { font: 700 clamp(40px, 5vw, 84px)/0.92 var(--sans); letter-spacing: -0.055em; }
+.gt-what p { margin-top: 16px; color: var(--sub); font-size: clamp(16px, 1.4vw, 20px); max-width: 22ch; }
+.gt-tasks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 32px; margin: 0; }
+.gt-tasks li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; align-items: center; align-content: start; }
+.gt-tasks b { font: 700 clamp(18px, 1.5vw, 22px)/1.2 var(--sans); letter-spacing: -0.03em; }
+.gt-tasks span:last-child { grid-column: 1 / -1; color: var(--sub); font-size: 15px; line-height: 1.45; }
+.gt-ch { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px; border-radius: 10px; background: #fff; color: #000; font: 600 13px var(--sans); white-space: nowrap; }
+.gt-s2 .gt-ch { background: #000; color: #fff; }
+.gt-s2 .gt-week .gt-ch { background: #fff; color: #000; }
+.gt-ch img { width: 16px; height: 16px; }
+.gt-s2 .gt-tasks .gt-ch img { background: #fff; border-radius: 50%; }
+.gt-week { padding: 20px; border-radius: 22px; background: var(--well); }
+.gt-week h4 { margin: 0 0 14px; font: 600 15px var(--sans); color: var(--sub); }
+.gt-week ul { display: grid; gap: 10px; margin: 0; }
+.gt-week li { display: grid; grid-template-columns: 36px auto minmax(0, 1fr); gap: 10px; align-items: center; font-size: 14.5px; }
+.gt-day { color: var(--sub); font-weight: 600; }
+.gt-goal { background: var(--sky); grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.7fr); align-items: end; }
+.gt-goal .sv-serif { font-size: clamp(56px, 10vw, 180px); line-height: 0.86; align-self: start; }
+.gt-goal > div { background: #fff; color: #000; border-radius: 22px; padding: 22px; }
+.gt-note { font-size: 15px; line-height: 1.45; margin-bottom: 18px; }
+.gt-goal .sv-btn { width: 100%; }
+@media (max-width: 1100px) {
+  .gt-slab { position: static; grid-template-columns: minmax(0, 1fr); min-height: 0; border-radius: 28px; }
+}
+@media (max-width: 600px) { .gt-tasks { grid-template-columns: minmax(0, 1fr); } }
+@media (max-height: 700px) { .gt-slab { position: static; } }

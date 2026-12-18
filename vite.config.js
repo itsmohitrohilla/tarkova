@@ -95,7 +95,7 @@ function tarkovaSite(env) {
 
   return {
     name: 'tarkova-site',
-    config: () => ({ build: { rollupOptions: { input: { main: 'index.html', shell: 'shell.html' } } } }),
+    config: () => ({ build: { rollupOptions: { input: { main: 'index.html', shell: 'shell.html', services: 'services/index.html' } } } }),
     configureServer(server) {
       const log = server.config.logger
       let built, loadedAt = 0, loading = null
@@ -122,6 +122,9 @@ function tarkovaSite(env) {
       server.middlewares.use(async (req, res, next) => {
         const path = new URL(req.url, 'http://x').pathname
         if (/^\/(@|src\/|node_modules\/|__)/.test(path) || path === '/' || path === '/shell.html') return next()
+        // /services/ is its own Vite page (services/index.html), outside the site shell.
+        if (path === '/services') return res.writeHead(301, { Location: '/services/' }).end()
+        if (path.startsWith('/services/')) return next()
         try {
           if (!built) await refresh()
           else if (Date.now() - loadedAt > FRESH_MS) refresh()

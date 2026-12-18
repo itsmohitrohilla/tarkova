@@ -1,0 +1,263 @@
+/* Tarkova Market, /services/. Theme taken from supaste.com at the owner's request (2026-12-18):
+   white page, soft grey rounded panels, black pill buttons, one blue, a sky for the hero,
+   Inter set tight for headings with one Instrument Serif italic line. No outlines, no stickers. */
+@font-face { font-family: 'Inter'; src: url('/services/fonts/inter.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: 'Funnel Sans'; src: url('/FunnelSans.ttf') format('truetype'); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url('/services/fonts/instrument-serif-italic.woff2') format('woff2'); font-style: italic; font-display: swap; }
+
+:root {
+  --bg: #fff; --panel: #f7f7f7; --panel-2: #ececec; --card: #fff;
+  --ink: #000; --muted: #5a5a5a; --line: #e3e3e3;
+  --blue: #0080ff; --blue-ink: #0062d1; --blue-deep: #0b2fd0; --sky-low: #a8e0ff;
+  --sky: linear-gradient(180deg, #1430c4 0%, #0a5cf0 42%, #2f9bff 72%, #a8e0ff 100%);
+  --r-panel: 40px; --r-media: 24px; --r-btn: 20px; --r-chip: 14px;
+  --wrap: 1120px; --gap: 20px; --pad: clamp(20px, 4vw, 64px);
+  --sans: 'Inter', system-ui, sans-serif; --serif: 'Instrument Serif', Georgia, serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 var(--sans); font-optical-sizing: auto; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img, svg, video { max-width: 100%; }
+img { height: auto; display: block; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
+a { color: inherit; }
+a, button, summary, label[for], [role='tab'], [role='button'] { cursor: pointer; }
+button { font: inherit; color: inherit; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+.sv-skip { position: absolute; left: 16px; top: -80px; z-index: 100; background: #000; color: #fff; padding: 12px 18px; border-radius: 12px; }
+.sv-skip:focus { top: 16px; }
+.sv-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- shared parts: every section module builds from these */
+/* Sections run edge to edge (owner's call: no centred panels, no side gaps). Neighbours differ by a tone step. */
+.sv-panel { background: var(--panel); padding: clamp(72px, 9vw, 128px) var(--pad); }
+.sv-panel.alt { --panel: #fff; --card: #f7f7f7; }
+.sv-panel.dark { background: #000; color: #fff; }
+.sv-head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 20px 64px; align-items: end; margin: 0 0 56px; }
+.sv-head > .sv-h2, .sv-head > .sv-lede:last-child { grid-row: 1 / span 2; }
+.sv-head > .sv-cta { justify-content: flex-start; margin-top: 4px; }
+.sv-h2 { font: 700 clamp(36px, 5.4vw, 84px)/0.98 var(--sans); letter-spacing: -0.05em; text-wrap: balance; max-width: 16ch; }
+.sv-h3 { font: 700 clamp(22px, 2.2vw, 28px)/1.1 var(--sans); letter-spacing: -0.035em; }
+.sv-serif { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.03em; }
+.sv-lede { color: var(--muted); font-size: clamp(16px, 1.4vw, 20px); max-width: 56ch; text-wrap: pretty; }
+.sv-panel.dark .sv-lede { color: #c9c9c9; }
+.sv-lede a, .sv-note a { color: var(--blue-ink); text-underline-offset: 3px; }
+.sv-note { color: var(--muted); font-size: 14px; margin-top: 16px; }
+.sv-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 30px; border: 0; border-radius: var(--r-btn); background: #000; color: #fff; font: 600 16px var(--sans); letter-spacing: -0.02em; text-decoration: none; transition: transform 0.25s var(--ease), background 0.2s; }
+.sv-btn:hover { transform: translateY(-2px); background: #1f1f1f; }
+.sv-btn:active { transform: translateY(0) scale(0.98); }
+.sv-btn.light { background: #fff; color: #000; }
+.sv-btn.light:hover { background: #f0f0f0; }
+.sv-btn.blue { background: var(--blue-ink); }
+.sv-btn.blue:hover { background: #0052b0; }
+.sv-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 28px; }
+.sv-media { border-radius: var(--r-media); overflow: hidden; background: var(--panel-2); }
+.sv-sky { background: var(--sky); }
+.sv-card { background: var(--card); border-radius: var(--r-media); padding: 28px; }
+.sv-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; background: var(--card); border-radius: var(--r-chip); font: 500 14px var(--sans); letter-spacing: -0.01em; white-space: nowrap; }
+.sv-chip img { width: 18px; height: 18px; }
+.sv-panel.dark .sv-chip, .sv-card .sv-chip { background: var(--panel); color: #000; }
+
+/* entrance: content is visible without script; with motion it rises once */
+.tm-motion [data-rise] { opacity: 0; transform: translateY(26px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
+.tm-motion [data-rise].in { opacity: 1; transform: none; }
+
+/* ---- pause control (no header bar on this page: owner's call) */
+.sv-pause { position: fixed; left: 16px; bottom: 16px; z-index: 60; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 14px; background: #000; color: #fff; font: 600 14px var(--sans); }
+.sv-pause:hover { background: #262626; }
+.sv-pause-ico { width: 10px; height: 12px; border-inline: 3px solid #fff; }
+[aria-pressed='true'] > .sv-pause-ico { width: 0; height: 0; border: 6px solid transparent; border-left: 10px solid #fff; border-right: 0; }
+
+/* ---- mascot: the Tarkova mark as a small builder. Flat, no outline. */
+.mo { width: 100%; height: auto; overflow: visible; display: block; }
+.mo-shadow { fill: rgba(0, 0, 0, 0.14); }
+.mo-arm path { fill: var(--hat, var(--blue)); }
+.mo-body { fill: #fff; }
+.mo-belly { fill: #eef4fb; }
+.mo-foot { fill: #000; }
+.mo-dome, .mo-brim { fill: var(--hat, var(--blue)); }
+.mo-stripe { fill: #fff; }
+.mo-eye ellipse { fill: #000; }
+.mo-glint { fill: #fff; }
+.mo-cheek { fill: #ff8fa3; opacity: 0.55; }
+.mo-smile { fill: none; stroke: #000; stroke-width: 5; stroke-linecap: round; }
+.mo-open { fill: #000; display: none; }
+.mo-jet { display: none; }
+.mo-jet path { fill: #ffb020; transform-origin: 50% 0; transform-box: fill-box; }
+.mo-eyes { transform: translate(var(--ex, 0px), var(--ey, 0px)); transition: transform 0.25s ease-out; }
+.mo-eye { transform-box: fill-box; transform-origin: center; }
+.mo-bob, .mo-arm, .mo-foot { transform-box: fill-box; }
+.mo-arm.l { transform-origin: 80% 15%; } .mo-arm.r { transform-origin: 20% 15%; }
+.mo.is-happy .mo-smile { display: none; } .mo.is-happy .mo-open { display: inline; }
+.pose-fly .mo-jet { display: inline; } .pose-fly .mo-feet, .pose-fly .mo-shadow { opacity: 0; }
+.tm-motion .mo-bob { animation: mo-breathe 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+.tm-motion .mo-eye { animation: mo-blink 4.2s infinite; }
+.tm-motion .pose-wave .mo-arm.r { animation: mo-wave 1.6s ease-in-out infinite; }
+.tm-motion .pose-fly .mo-jet path { animation: mo-flame 0.18s ease-in-out infinite alternate; }
+.tm-paused .mo *, .tm-paused .sv-run { animation-play-state: paused !important; }
+@keyframes mo-breathe { 50% { transform: scale(1.03, 0.97); } }
+@keyframes mo-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
+@keyframes mo-wave { 0%, 100% { transform: rotate(0); } 25%, 75% { transform: rotate(-38deg); } 50% { transform: rotate(-12deg); } }
+@keyframes mo-flame { to { transform: scaleY(1.35); } }
+
+/* ---- hero: the sky, with rings of our own words turning round the mascot. Scrolling dives through the rings
+   and a white iris opens on the next section (scroll moves after contentarchitecture.dev, owner's request). */
+.sv-hero { position: relative; z-index: 2; color: #fff; pointer-events: none; }
+.sv-dive #order { margin-top: -100vh; }
+.sv-hero-pin { pointer-events: auto; background: linear-gradient(180deg, #0b1fa8 0%, #0a5cf0 58%, #2f9bff 100%); position: relative; min-height: 100svh; overflow: hidden; display: grid; align-items: center; }
+.sv-hero-copy { position: relative; z-index: 2; width: min(600px, 46vw); margin-left: var(--pad); padding: 40px 0; }
+.sv-brand { display: inline-flex; align-items: center; gap: 10px; font: 600 20px var(--sans); letter-spacing: -0.02em; }
+.sv-brand svg { width: 26px; height: 26px; fill: #fff; }
+.sv-h1 { font: 700 clamp(34px, 5vw, 74px)/1 var(--sans); letter-spacing: -0.05em; margin-top: 22px; }
+.sv-h1 .sv-serif { display: block; font-size: 1.04em; }
+.sv-hero-lede { font-size: clamp(17px, 1.5vw, 20px); max-width: 60ch; margin: 22px auto 0; text-wrap: pretty; }
+.sv-hero-copy .sv-hero-lede { margin-left: 0; }
+.sv-hero-copy .sv-cta { justify-content: flex-start; }
+.sv-hero-notes { display: grid; gap: 6px; margin-top: 26px; font-size: 15px; padding: 0; list-style: none; }
+.sv-rings { position: absolute; right: -30vh; top: calc(50% - 59vh); width: 118vh; height: 118vh; will-change: transform; }
+.sv-rings canvas { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
+.tm-motion .sv-rings canvas { animation: sv-spin 140s linear infinite; }
+.tm-motion .sv-rings canvas:nth-child(2) { animation-duration: 190s; animation-direction: reverse; }
+.tm-motion .sv-rings canvas:nth-child(3) { animation-duration: 240s; }
+.tm-paused .sv-rings canvas, .sv-rings.off canvas { animation-play-state: paused; }
+@keyframes sv-spin { to { transform: rotate(360deg); } }
+.sv-hero-mo { position: absolute; left: 42.5%; top: 41%; width: 15%; }
+.sv-iris { position: absolute; left: 0; top: 0; z-index: 3; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; background: var(--panel); transform: scale(0); will-change: transform; pointer-events: none; }
+
+/* ---- proof: the number on the right, then every product as one full-width row with its own logo */
+.sv-proof { padding: clamp(72px, 9vw, 128px) var(--pad); }
+.sv-proof-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end; margin-bottom: 40px; }
+.sv-num { display: flex; align-items: baseline; font: 700 clamp(120px, 22vw, 380px)/0.76 var(--sans); letter-spacing: -0.07em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sv-num i { font-style: normal; color: var(--blue); }
+.sv-num-cap { font-size: clamp(17px, 1.4vw, 20px); color: var(--muted); max-width: 40ch; margin-top: 22px; }
+.sv-num-cap strong { color: var(--ink); font-weight: 600; }
+.sv-ledger { display: grid; gap: 6px; }
+.sv-ledger a { display: grid; grid-template-columns: 60px minmax(0, 0.8fr) minmax(0, 1.7fr) auto; gap: 8px 28px; align-items: center; padding: 16px 28px 16px 16px; border-radius: 24px; text-decoration: none; background: var(--panel); transition: background 0.25s, color 0.25s, transform 0.35s var(--ease); }
+.sv-ledger a > * { grid-row: 1; }
+.sv-ledger .lg { width: 60px; height: 60px; border-radius: 16px; object-fit: cover; background: #000; display: grid; place-items: center; }
+.sv-ledger .lg svg { width: 36px; height: 36px; fill: #fff; }
+.sv-ledger b { font: 700 clamp(26px, 2.9vw, 46px)/1 var(--sans); letter-spacing: -0.045em; }
+.sv-ledger span:not(.lg) { grid-column: 3; color: var(--muted); font-size: clamp(15px, 1.25vw, 18px); line-height: 1.4; transition: color 0.25s; }
+.sv-ledger i { grid-column: 4; font-style: normal; font-size: 15px; font-weight: 500; color: var(--blue-ink); transition: color 0.25s; }
+.sv-ledger a:hover { background: #000; color: #fff; transform: translateX(10px); }
+.sv-ledger a:hover span:not(.lg) { color: #cfcfcf; }
+.sv-ledger a:hover i { color: #8cc4ff; }
+
+/* ---- the dark band: stack and live products, entered and left through a dissolving edge */
+.sv-bleed { background: #0d0d0d; color: #fff; margin-top: 120px; position: relative; }
+.sv-bleed-in { padding: 60px var(--pad) 80px; }
+.sv-bleed .sv-lede { color: #c9c9c9; }
+.sv-dissolve { display: block; width: 100%; height: 200px; background: #fff; }
+
+/* ---- under the Helm window: one black slab. What it does across the top, the stack and the release gate below. */
+.sv-hood { margin-top: 28px; background: #000; color: #fff; border-radius: var(--r-media); padding: clamp(24px, 3.2vw, 52px); display: grid; gap: clamp(36px, 4vw, 64px); }
+.sv-hood-does { margin: 26px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; }
+.sv-hood-does b { display: block; font: 700 clamp(18px, 1.5vw, 22px)/1.15 var(--sans); letter-spacing: -0.03em; margin-bottom: 10px; }
+.sv-hood-does span { color: #bdbdbd; font-size: 15px; line-height: 1.45; }
+.sv-hood-low { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(24px, 3vw, 56px); }
+.sv-hood dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; margin: 26px 0 0; }
+.sv-hood dt { color: #bdbdbd; font: 600 15px var(--sans); margin-bottom: 10px; }
+.sv-hood dd { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.sv-hood .sv-chip { background: #fff; color: #000; min-height: 38px; font-weight: 600; }
+.sv-hood-does { gap: 12px; }
+.sv-hood-does li { background: #141414; border-radius: 22px; padding: 14px 14px 22px; }
+.sv-hood-does b, .sv-hood-does span { display: block; padding-inline: 8px; }
+/* small drawings of each job, built from the page's own parts */
+.hd-art { position: relative; height: 132px; margin-bottom: 18px; border-radius: 14px; background: #232323; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; align-content: center; padding: 14px; }
+.hd-art i { font: 600 14px var(--sans); font-style: normal; }
+.hd-sig i, .hd-learn i, .hd-open i { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: 10px; background: #fff; color: #000; }
+.hd-sig i:nth-child(2) { background: var(--blue); color: #fff; }
+.hd-score svg { width: 96px; height: 96px; transform: rotate(-90deg); }
+.hd-score circle { fill: none; stroke: #3a3a3a; stroke-width: 9; }
+.hd-score circle + circle { stroke: var(--blue); stroke-linecap: round; }
+.hd-score i { position: absolute; font: 700 30px var(--sans); letter-spacing: -0.04em; }
+.hd-chain { gap: 0; flex-wrap: nowrap; }
+.hd-chain i { width: 22px; height: 22px; border-radius: 50%; background: #4a4a4a; margin-right: 18px; position: relative; }
+.hd-chain i::after { content: ''; position: absolute; left: 100%; top: 9px; width: 18px; height: 4px; background: #4a4a4a; }
+.hd-chain i:last-child { margin: 0; width: 40px; height: 40px; background: var(--blue); }
+.hd-chain i:last-child::after { left: 11px; top: 10px; width: 14px; height: 8px; background: none; border: solid #fff; border-width: 0 0 4px 4px; transform: rotate(-45deg); }
+.hd-learn i:nth-child(1) { background: #12b76a; color: #002b16; }
+.hd-learn i:nth-child(2) { background: #3a3a3a; color: #fff; }
+.hd-learn u { flex-basis: 100%; height: 8px; border-radius: 4px; background: var(--blue); width: 80%; max-width: 150px; margin-inline: auto; }
+.hd-learn u:nth-of-type(2) { max-width: 110px; background: #5aa9ff; }
+.hd-learn u:nth-of-type(3) { max-width: 70px; background: #3a3a3a; }
+.hd-open i:nth-child(2) { background: var(--blue); color: #fff; }
+.sv-hood-ship { background: var(--blue-ink); border-radius: 20px; padding: clamp(22px, 2.4vw, 36px); display: flex; flex-direction: column; justify-content: space-between; gap: 32px; font-size: 15.5px; }
+.sv-hood-ship .big { font: 600 clamp(17px, 1.5vw, 21px)/1.25 var(--sans); letter-spacing: -0.02em; max-width: 18ch; }
+.sv-hood-ship .big b { display: block; font: 700 clamp(84px, 10vw, 170px)/0.8 var(--sans); letter-spacing: -0.07em; margin-bottom: 14px; }
+.sv-hood-ship h3 { margin-bottom: 10px; }
+
+/* ---- stack and everything live */
+.sv-rows { display: grid; gap: 10px; margin-inline: calc(-1 * var(--pad)); overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.sv-row { display: flex; width: max-content; }
+.sv-row ul { display: flex; gap: 10px; padding: 0 5px; margin: 0; list-style: none; }
+.sv-row .sv-chip { min-height: 48px; padding: 0 18px; font-size: 16px; }
+.sv-row .sv-chip img { width: 22px; height: 22px; }
+.tm-motion .sv-run { animation: sv-slide 38s linear infinite; }
+.tm-motion .sv-row.rev .sv-run { animation-direction: reverse; }
+@keyframes sv-slide { to { transform: translateX(-50%); } }
+.sv-live { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 56px 24px; }
+.sv-live li { grid-column: span 2; }
+.sv-live li:nth-child(-n + 2) { grid-column: span 3; }
+.sv-live a { display: block; text-decoration: none; color: #fff; }
+.sv-live img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 20px; background: #1c1c1c; transition: transform 0.6s var(--ease), filter 0.4s; filter: saturate(0.9) brightness(0.92); }
+.sv-live a:hover img { transform: translateY(-6px) scale(1.015); filter: none; }
+.sv-live div { padding: 18px 4px 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: baseline; }
+.sv-live b { font: 700 clamp(22px, 2vw, 28px)/1.1 var(--sans); letter-spacing: -0.04em; }
+.sv-live .url { color: #8cc4ff; font-size: 14.5px; font-weight: 500; }
+.sv-live a:hover .url { text-decoration: underline; text-underline-offset: 3px; }
+.sv-live p { grid-column: 1 / -1; color: #bdbdbd; font-size: 15.5px; max-width: 46ch; }
+.sv-live .tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.sv-live .tags .sv-chip { min-height: 28px; padding: 0 10px; font-size: 13px; background: #1f1f1f; color: #e6e6e6; }
+.sv-bleed .sv-row .sv-chip { background: #fff; color: #000; }
+
+/* ---- the close: the question across the page, then one black slab you can type the idea into. Below it, the tarkova.com footer. */
+.sv-end { background: #fff; }
+.sv-foot { padding: clamp(40px, 5vw, 80px) var(--pad) clamp(56px, 6vw, 96px); }
+.sv-foot .sv-h2 { max-width: none; white-space: nowrap; font-size: 9.1vw; line-height: 0.9; }
+.sv-foot .sv-h2 .sv-serif { color: var(--blue-ink); }
+.sv-write { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 12px; margin-top: clamp(32px, 4vw, 64px); }
+.sv-write-form { display: flex; flex-direction: column; gap: 18px; padding: clamp(24px, 3.2vw, 52px); border-radius: 40px; background: #000; color: #fff; }
+.sv-write-form label { font: 600 clamp(16px, 1.4vw, 20px) var(--sans); color: #c9c9c9; }
+.sv-write-form textarea { flex: 1; min-height: 150px; width: 100%; padding: 0; border: 0; background: none; color: #fff; resize: none; font: 700 clamp(26px, 3.4vw, 54px)/1.08 var(--sans); letter-spacing: -0.045em; caret-color: var(--blue); }
+.sv-write-form textarea::placeholder { color: #6f6f6f; }
+.sv-write-form textarea:focus-visible { outline: 0; }
+.sv-write-form:focus-within { box-shadow: inset 0 0 0 3px var(--blue); }
+.sv-write-go { display: flex; flex-wrap: wrap; gap: 10px; }
+.sv-write-note { color: #b0b0b0; font-size: 14px; }
+.sv-write-side { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; padding: clamp(24px, 3vw, 44px); border-radius: 40px; background: var(--sky); color: #000; overflow: hidden; min-height: 380px; }
+.sv-write-side p { font: 600 clamp(18px, 1.7vw, 26px)/1.2 var(--sans); letter-spacing: -0.03em; max-width: 20ch; }
+.sv-foot-mo { width: clamp(150px, 15vw, 240px); margin: auto auto 0; }
+.sv-end .foot { margin-top: 0; }
+
+@media (max-width: 860px) {
+  .sv-head { grid-template-columns: minmax(0, 1fr); margin-bottom: 36px; }
+  .sv-head > .sv-h2, .sv-head > .sv-lede:last-child { grid-row: auto; }
+  .sv-hero-pin { min-height: 0; display: flex; flex-direction: column; }
+  .sv-hero-copy { order: -1; width: auto; margin: 0; padding: 72px var(--pad) 0; }
+  .sv-rings { position: relative; right: auto; top: auto; width: 150vw; height: 150vw; margin: -4vw 0 -34vw -25vw; }
+  .sv-iris { display: none; }
+  .sv-proof-top { grid-template-columns: minmax(0, 1fr); }
+  .sv-num { font-size: 40vw; }
+  .sv-ledger a { grid-template-columns: 52px minmax(0, 1fr); gap: 4px 14px; padding: 14px; border-radius: 20px; }
+  .sv-ledger a > * { grid-row: auto; }
+  .sv-ledger .lg { width: 52px; height: 52px; grid-row: 1 / span 3; align-self: start; }
+  .sv-ledger span:not(.lg), .sv-ledger i { grid-column: 2; }
+  .sv-ledger a:hover { transform: none; }
+  .sv-hood-does, .sv-hood-low, .sv-hood dl { grid-template-columns: minmax(0, 1fr); }
+  .sv-bleed { margin-top: 64px; }
+  .sv-dissolve { height: 120px; }
+  .sv-live { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .sv-live li, .sv-live li:nth-child(-n + 2) { grid-column: auto; }
+  .sv-btn { width: 100%; }
+  .sv-foot .sv-h2 { white-space: normal; font-size: 15vw; }
+  .sv-write { grid-template-columns: minmax(0, 1fr); }
+  .sv-write-form, .sv-write-side { border-radius: 28px; }
+  .sv-write-side { min-height: 0; }
+  .sv-end .foot { padding-bottom: 76px; }
+  .sv-pause-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
